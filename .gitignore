@@ -1,0 +1,16 @@
+/local/
+/dist/
+/.preview/
+/.dist-build-*/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.[pP][dD][fF]
+*.pem
+*.key
+*.zip
+*.tar
+.env
+.env.*

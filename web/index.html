@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Kami">
+  <meta name="description" content="中英缅低资源语音翻译文献与原文核对。">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>低资源语音翻译 · PaperBase</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="shell">
+    <div class="header-bar">
+      <a class="wordmark" href="#catalog">PaperBase</a>
+      <nav class="header-links" aria-label="文献源文件">
+        <a href="reading-guide.html">逐篇分析</a>
+        <a href="about.html">关于文献库</a>
+        <a href="master_table.csv">CSV</a>
+      </nav>
+    </div>
+    <div class="intro">
+      <h1>低资源语音翻译文献库</h1>
+      <p>中英缅研究目录。按主题找论文，逐篇读懂问题、方法与实验。</p>
+    </div>
+  </header>
+  <main class="shell">
+    <nav class="views" aria-label="文献与研究方向">
+      <a class="view" href="#catalog" id="all-tab">全部文献 <span></span></a>
+      <a class="view" href="#burmese" id="burmese-tab">缅甸语专题 <span></span></a>
+    </nav>
+    <div id="catalog-panel">
+    <p class="scope-note" id="burmese-note" hidden>收录原文中有缅语实验或评测的论文。真实语音、合成语音辅助和纯文本结果按证据类型标注。</p>
+    <section class="index-controls" aria-label="文献筛选">
+      <form class="fields" id="controls">
+        <label class="field">搜索文献
+          <input id="query" type="search" placeholder="标题、方法、作者所用模型…" autocomplete="off">
+        </label>
+        <label class="field topic-field">Topic
+          <select id="topic"><option value="">All topics</option></select>
+        </label>
+        <label class="field" id="evidence-field" hidden>缅语证据
+          <select id="evidence"><option value="">全部证据</option></select>
+        </label>
+        <label class="field">排序
+          <select id="sort">
+            <option value="priority">优先级</option>
+            <option value="year">年份（最新优先）</option>
+            <option value="id">索引编号</option>
+          </select>
+        </label>
+      </form>
+      <div class="filter-footer">
+        <div class="priorities" id="priority-list" role="group" aria-label="阅读优先级"></div>
+        <div class="status-tools">
+          <p id="status" aria-live="polite"></p>
+          <button id="reset" type="button" hidden>清除筛选</button>
+        </div>
+      </div>
+      <details class="rank-guide">
+        <summary>阅读优先级说明</summary>
+        <dl>
+          <dt>核心</dt><dd>直接支撑本项目的问题设定、数据选择或基线设计。</dd>
+          <dt>优先</dt><dd>与本项目密切相关，设计实验前值得读。</dd>
+          <dt>参考</dt><dd>有可借鉴的方法或对照，遇到对应问题时选读。</dd>
+          <dt>背景</dt><dd>帮助理解底座、表征或模型能力。</dd>
+          <dt>按需</dt><dd>启动流式翻译、语音输出、长音频等对应任务时再读。</dd>
+        </dl>
+      </details>
+    </section>
+    <div class="index-layout">
+      <ol class="paper-list" id="results" aria-label="论文清单"></ol>
+      <aside class="reader-host" id="reader-host" aria-label="论文解读" hidden></aside>
+    </div>
+    <noscript><p>使用浏览器查看目录需要 JavaScript，也可以打开<a href="reading-guide.html">逐篇分析</a>。</p></noscript>
+    </div>
+  </main>
+  <template id="paper-template">
+    <li>
+      <button type="button" class="record">
+        <span class="record-number"></span>
+        <span><span class="record-title"></span><span class="record-meta"></span></span>
+      </button>
+    </li>
+  </template>
+  <template id="reading-template">
+    <article class="reader" id="reading-pane" aria-labelledby="reading-title">
+      <h2 class="reading-title" id="reading-title"></h2>
+      <p class="reading-meta"></p>
+      <div class="reference-links"></div>
+      <section class="evidence" hidden><h3></h3><p></p></section>
+      <section class="chapter"><h3>研究问题与动机</h3><p data-field="motivation"></p></section>
+      <section class="chapter"><h3>具体方法</h3><p data-field="method"></p></section>
+      <section class="chapter"><h3>实验设计与主要结论</h3><p data-field="result"></p></section>
+      <section class="chapter"><h3>局限与项目启发</h3><p data-field="relevance"></p></section>
+    </article>
+  </template>
+
+  <script type="application/json" id="paper-data">
+{{PAPER_DATA}}
+</script>
+<script src="assets/app.js" defer></script>
+<footer class="shell site-footer">文献分析为阅读笔记，实验结论请结合原论文条件理解。 <a href="https://github.com/YancyDan/speech-translation-paperbase" target="_blank" rel="noopener">GitHub</a></footer>
+</body>
+</html>

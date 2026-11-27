@@ -1,0 +1,1041 @@
+[
+  {
+    "id": "R01",
+    "title": "Improving Language and Modality Transfer in Translation by Character-level Modeling",
+    "authors": [
+      "Ioannis Tsiamas"
+    ],
+    "year": "2025",
+    "venue": "ACL main long",
+    "source_url": "https://aclanthology.org/2025.acl-long.988/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R01.md"
+  },
+  {
+    "id": "R02",
+    "title": "Contrastive Learning for Task-Independent SpeechLLM-Pretraining",
+    "authors": [
+      "Maike Züfle"
+    ],
+    "year": "2025",
+    "venue": "Findings ACL",
+    "source_url": "https://aclanthology.org/2025.findings-acl.445/",
+    "project_url": "https://github.com/MaikeZuefle/contr-pretraining",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2412.15712",
+    "review": "reviews/R02.md"
+  },
+  {
+    "id": "R03",
+    "title": "Whisper-UT: A Unified Translation Framework for Speech and Text",
+    "authors": [
+      "Cihan Xiao"
+    ],
+    "year": "2025",
+    "venue": "EMNLP main",
+    "source_url": "https://aclanthology.org/2025.emnlp-main.148/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R03.md"
+  },
+  {
+    "id": "R04",
+    "title": "Joint speech and text machine translation for up to 100 languages",
+    "authors": [
+      "SEAMLESS Communication Team"
+    ],
+    "year": "2025",
+    "venue": "Nature",
+    "source_url": "https://www.nature.com/articles/s41586-024-08359-z",
+    "project_url": "https://github.com/facebookresearch/seamless_communication",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R04.md"
+  },
+  {
+    "id": "R05",
+    "title": "OWLS: Scaling Laws for Multilingual Speech Recognition and Translation Models",
+    "authors": [
+      "William Chen"
+    ],
+    "year": "2025",
+    "venue": "ICML",
+    "source_url": "https://proceedings.mlr.press/v267/chen25bj.html",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R05.md"
+  },
+  {
+    "id": "R06",
+    "title": "Scalable Multilingual Multimodal Machine Translation with Speech-Text Fusion",
+    "authors": [
+      "Yexing Du"
+    ],
+    "year": "2026",
+    "venue": "ICLR",
+    "source_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/48bf60a3667fecab5357286980379aca-Abstract-Conference.html",
+    "project_url": "https://github.com/yxduir/LLM-SRT",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R06.md"
+  },
+  {
+    "id": "R07",
+    "title": "Towards Building Large Scale Datasets and State-of-the-Art Automatic Speech Translation Systems for 14 Indian Languages",
+    "authors": [
+      "Ashwin Sankar"
+    ],
+    "year": "2025",
+    "venue": "ACL main long",
+    "source_url": "https://aclanthology.org/2025.acl-long.1582/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R07.md"
+  },
+  {
+    "id": "R08",
+    "title": "SIFT-50M: A Large-Scale Multilingual Dataset for Speech Instruction Fine-Tuning",
+    "authors": [
+      "Prabhat Pandey"
+    ],
+    "year": "2025",
+    "venue": "ACL main long",
+    "source_url": "https://aclanthology.org/2025.acl-long.681/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2504.09081",
+    "review": "reviews/R08.md"
+  },
+  {
+    "id": "R09",
+    "title": "SEA-SpeechBench: A Large-Scale Multitask Benchmark for Speech Understanding Across Southeast Asia",
+    "authors": [
+      "Jingyi Liao"
+    ],
+    "year": "2026",
+    "venue": "EMNLP main",
+    "source_url": "https://aclanthology.org/2026.emnlp-main.1934/",
+    "project_url": "https://zwenyu.github.io/SEA-SpeechBench/",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2609.09672",
+    "review": "reviews/R09.md"
+  },
+  {
+    "id": "R10",
+    "title": "MrT5: Dynamic Token Merging for Efficient Byte-level Language Models",
+    "authors": [
+      "Julie Kallini"
+    ],
+    "year": "2025",
+    "venue": "ICLR",
+    "source_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/8e9dd32cb9f9bff397f1a7ebd07010f2-Abstract-Conference.html",
+    "project_url": "https://github.com/jkallini/mrt5",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R10.md"
+  },
+  {
+    "id": "R11",
+    "title": "The Indra Representation Hypothesis for Multimodal Alignment",
+    "authors": [
+      "Jianglin Lu"
+    ],
+    "year": "2025",
+    "venue": "NeurIPS main",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e63e91b27d16867cdd09c4722f3b0942-Abstract-Conference.html",
+    "project_url": "https://github.com/Jianglin954/Indra",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R11.md"
+  },
+  {
+    "id": "R12",
+    "title": "SimulMEGA: MoE Routers are Advanced Policy Makers for Simultaneous Speech Translation",
+    "authors": [
+      "Chenyang Le"
+    ],
+    "year": "2025",
+    "venue": "NeurIPS main",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/3d007df4ae13adf9001f8969555b11bd-Abstract-Conference.html",
+    "project_url": "https://github.com/nethermanpro/simulmega",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R12.md"
+  },
+  {
+    "id": "R13",
+    "title": "High-Fidelity Simultaneous Speech-To-Speech Translation",
+    "authors": [
+      "Tom Labiausse"
+    ],
+    "year": "2025",
+    "venue": "ICML",
+    "source_url": "https://proceedings.mlr.press/v267/labiausse25a.html",
+    "project_url": "https://github.com/kyutai-labs/hibiki",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R13.md"
+  },
+  {
+    "id": "R14",
+    "title": "Simultaneous Speech-to-Speech Translation Without Aligned Data",
+    "authors": [
+      "Tom Labiausse"
+    ],
+    "year": "2026",
+    "venue": "ICML",
+    "source_url": "https://openreview.net/forum?id=76XSBLdBdg",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2602.11072",
+    "review": "reviews/R14.md"
+  },
+  {
+    "id": "R15",
+    "title": "FastLongSpeech: Enhancing Large Speech-Language Models for Efficient Long-Speech Processing",
+    "authors": [
+      "Shoutao Guo"
+    ],
+    "year": "2025",
+    "venue": "NeurIPS main",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f13159aecc416659a3c6cef0aecd0d94-Abstract-Conference.html",
+    "project_url": "https://github.com/ictnlp/FastLongSpeech.git",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R15.md"
+  },
+  {
+    "id": "R16",
+    "title": "Align-SLM: Textless Spoken Language Models with Reinforcement Learning from AI Feedback",
+    "authors": [
+      "Guan-Ting Lin"
+    ],
+    "year": "2025",
+    "venue": "ACL main long",
+    "source_url": "https://aclanthology.org/2025.acl-long.997/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2411.01834",
+    "review": "reviews/R16.md"
+  },
+  {
+    "id": "R17",
+    "title": "KIT’s Low-resource Speech Translation Systems for IWSLT2025: System Enhancement with Synthetic Data and Model Regularization",
+    "authors": [
+      "Zhaolin Li"
+    ],
+    "year": "2025",
+    "venue": "IWSLT",
+    "source_url": "https://aclanthology.org/2025.iwslt-1.20/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R17.md"
+  },
+  {
+    "id": "R18",
+    "title": "GMU Systems for the IWSLT 2025 Low-Resource Speech Translation Shared Task",
+    "authors": [
+      "Chutong Meng"
+    ],
+    "year": "2025",
+    "venue": "IWSLT",
+    "source_url": "https://aclanthology.org/2025.iwslt-1.29/",
+    "project_url": "https://github.com/mct10/IWSLT2025_LowRes_ST",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R18.md"
+  },
+  {
+    "id": "R19",
+    "title": "Reassessing Speech Translation for Low-Resource Languages: Do LLMs Redefine the State-of-the-Art Against Cascaded Models?",
+    "authors": [
+      "Jonah Dauvet"
+    ],
+    "year": "2025",
+    "venue": "MRL workshop",
+    "source_url": "https://aclanthology.org/2025.mrl-main.11/",
+    "project_url": "https://github.com/McGill-NLP/ast-lrl-speech",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R19.md"
+  },
+  {
+    "id": "R20",
+    "title": "BURMESE-SAN: Burmese NLP Benchmark for Evaluating Large Language Models",
+    "authors": [
+      "Thura Aung"
+    ],
+    "year": "2026",
+    "venue": "LREC",
+    "source_url": "https://aclanthology.org/2026.lrec-1.16/",
+    "project_url": "https://leaderboard.sea-lion.ai/detailed/MY",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2602.18788",
+    "review": "reviews/R20.md"
+  },
+  {
+    "id": "R21",
+    "title": "Qwen2.5-Omni Technical Report",
+    "authors": [
+      "Qwen Team"
+    ],
+    "year": "2025",
+    "venue": "arXiv technical report",
+    "source_url": "https://arxiv.org/abs/2503.20215",
+    "project_url": "https://github.com/QwenLM/Qwen2.5-Omni",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2503.20215",
+    "review": "reviews/R21.md"
+  },
+  {
+    "id": "R22",
+    "title": "Enhancing Speech Large Language Models through Reinforced Behavior Alignment",
+    "authors": [
+      "Yansong Liu"
+    ],
+    "year": "2026",
+    "venue": "NeurIPS",
+    "source_url": "https://arxiv.org/abs/2509.03526",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2509.03526",
+    "review": "reviews/R22.md"
+  },
+  {
+    "id": "R23",
+    "title": "CRESiST: Self-Enhancing Explorative Policy Learning for Simultaneous Speech Translation",
+    "authors": [
+      "Chenyang Le"
+    ],
+    "year": "2026",
+    "venue": "NeurIPS",
+    "source_url": "https://arxiv.org/abs/2611.06501",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2611.06501",
+    "review": "reviews/R23.md"
+  },
+  {
+    "id": "R24",
+    "title": "Understanding and Bridging the Modality Gap for Speech Translation",
+    "authors": [],
+    "year": "2023",
+    "venue": "ACL 2023",
+    "source_url": "https://aclanthology.org/2023.acl-long.884/",
+    "project_url": "https://github.com/ictnlp/CRESS",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R24.md"
+  },
+  {
+    "id": "R25",
+    "title": "CMOT: Cross-modal Mixup via Optimal Transport for Speech Translation",
+    "authors": [],
+    "year": "2023",
+    "venue": "ACL 2023",
+    "source_url": "https://aclanthology.org/2023.acl-long.436/",
+    "project_url": "https://github.com/ictnlp/CMOT",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R25.md"
+  },
+  {
+    "id": "R26",
+    "title": "STEMM: Self-learning with Speech-text Manifold Mixup for Speech Translation",
+    "authors": [],
+    "year": "2022",
+    "venue": "ACL 2022",
+    "source_url": "https://aclanthology.org/2022.acl-long.486/",
+    "project_url": "https://github.com/ictnlp/STEMM",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R26.md"
+  },
+  {
+    "id": "R27",
+    "title": "Unified Speech-Text Pre-training for Speech Translation and Recognition",
+    "authors": [],
+    "year": "2022",
+    "venue": "ACL 2022",
+    "source_url": "https://aclanthology.org/2022.acl-long.105/",
+    "project_url": "https://github.com/pytorch/fairseq/tree/main/examples/speech_text_joint_to_text",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R27.md"
+  },
+  {
+    "id": "R28",
+    "title": "SpeechT5: Unified-Modal Encoder-Decoder Pre-Training for Spoken Language Processing",
+    "authors": [],
+    "year": "2022",
+    "venue": "ACL 2022",
+    "source_url": "https://aclanthology.org/2022.acl-long.393/",
+    "project_url": "https://github.com/microsoft/SpeechT5",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R28.md"
+  },
+  {
+    "id": "R29",
+    "title": "Back Translation for Speech-to-text Translation Without Transcripts",
+    "authors": [],
+    "year": "2023",
+    "venue": "ACL 2023",
+    "source_url": "https://aclanthology.org/2023.acl-long.251/",
+    "project_url": "https://github.com/ictnlp/BT4ST",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R29.md"
+  },
+  {
+    "id": "R30",
+    "title": "DUB: Discrete Unit Back-translation for Speech Translation",
+    "authors": [],
+    "year": "2023",
+    "venue": "Findings ACL 2023",
+    "source_url": "https://aclanthology.org/2023.findings-acl.447/",
+    "project_url": "https://github.com/0nutation/DUB",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R30.md"
+  },
+  {
+    "id": "R31",
+    "title": "Pushing the Limits of Zero-shot End-to-End Speech Translation",
+    "authors": [],
+    "year": "2024",
+    "venue": "Findings ACL 2024",
+    "source_url": "https://aclanthology.org/2024.findings-acl.847/",
+    "project_url": "https://github.com/mt-upc/ZeroSwot",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R31.md"
+  },
+  {
+    "id": "R32",
+    "title": "LLaST: Improved End-to-end Speech Translation System Leveraged by Large Language Models",
+    "authors": [],
+    "year": "2024",
+    "venue": "Findings ACL 2024",
+    "source_url": "https://aclanthology.org/2024.findings-acl.416/",
+    "project_url": "https://github.com/openaudiolab/LLaST",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R32.md"
+  },
+  {
+    "id": "R33",
+    "title": "Rethinking and Improving Multi-task Learning for End-to-end Speech Translation",
+    "authors": [],
+    "year": "2023",
+    "venue": "EMNLP 2023",
+    "source_url": "https://aclanthology.org/2023.emnlp-main.663/",
+    "project_url": "https://github.com/xiaozhang521/IMTL",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R33.md"
+  },
+  {
+    "id": "R34",
+    "title": "Improving End-to-End Speech Translation by Leveraging Auxiliary Speech and Text Data",
+    "authors": [],
+    "year": "2023",
+    "venue": "AAAI 2023",
+    "source_url": "https://ojs.aaai.org/index.php/AAAI/article/view/26637",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R34.md"
+  },
+  {
+    "id": "R35",
+    "title": "PLaST: Towards Paralinguistic-aware Speech Translation",
+    "authors": [],
+    "year": "2026",
+    "venue": "AAAI main",
+    "source_url": "https://ojs.aaai.org/index.php/AAAI/article/download/40449/44410",
+    "project_url": "https://github.com/YancyDan/PLaST",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R35.md"
+  },
+  {
+    "id": "R36",
+    "title": "PolyVoice: Language Models for Speech to Speech Translation",
+    "authors": [],
+    "year": "2024",
+    "venue": "ICLR 2024",
+    "source_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/a60c43ba078b723d3d517d28c50ded4c-Abstract-Conference.html",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R36.md"
+  },
+  {
+    "id": "R37",
+    "title": "Understanding the Modality Gap: An Empirical Study on the Speech-Text Alignment Mechanism of Large Speech Language Models",
+    "authors": [],
+    "year": "2025",
+    "venue": "EMNLP 2025",
+    "source_url": "https://aclanthology.org/2025.emnlp-main.262/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R37.md"
+  },
+  {
+    "id": "R38",
+    "title": "Making LLMs Better Many-to-Many Speech-to-Text Translators with Curriculum Learning",
+    "authors": [],
+    "year": "2025",
+    "venue": "ACL main long",
+    "source_url": "https://aclanthology.org/2025.acl-long.610/",
+    "project_url": "https://github.com/yxduir/LLM-SRT",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R38.md"
+  },
+  {
+    "id": "R39",
+    "title": "Soundwave: Less is More for Speech-Text Alignment in LLMs",
+    "authors": [],
+    "year": "2025",
+    "venue": "ACL 2025",
+    "source_url": "https://aclanthology.org/2025.acl-long.917/",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R39.md"
+  },
+  {
+    "id": "R40",
+    "title": "Locate-and-Focus: Enhancing Terminology Translation in Speech Language Models",
+    "authors": [],
+    "year": "2025",
+    "venue": "ACL main long",
+    "source_url": "https://aclanthology.org/2025.acl-long.556/",
+    "project_url": "https://github.com/DeepLearnXMU/Locate_and_Focus_ST",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2507.18263",
+    "review": "reviews/R40.md"
+  },
+  {
+    "id": "R41",
+    "title": "From Tower to Spire: Adding the Speech Modality to a Translation-Specialist LLM",
+    "authors": [],
+    "year": "2025",
+    "venue": "Findings of EMNLP 2025",
+    "source_url": "https://aclanthology.org/2025.findings-emnlp.1071/",
+    "project_url": "https://huggingface.co/collections/utter-project/spire-67d4253d6af8d6a0308527e0",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R41.md"
+  },
+  {
+    "id": "R42",
+    "title": "Objective Soups: Multilingual Multi-Task Modeling for Speech Processing",
+    "authors": [],
+    "year": "2025",
+    "venue": "NeurIPS 2025 Main Conference",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/188584a9e175a84cdf6b09fc6843f308-Abstract-Conference.html",
+    "project_url": "https://github.com/afmsaif/Objective_Soups",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R42.md"
+  },
+  {
+    "id": "R43",
+    "title": "LCMA-SRT: Language-Conditional Mixture-of-Experts Adapters for Joint Multilingual Speech Recognition and Translation",
+    "authors": [],
+    "year": "2026",
+    "venue": "ACL main long",
+    "source_url": "https://aclanthology.org/2026.acl-long.1634/",
+    "project_url": "https://github.com/linanjie0820/LCMA-SRT",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R43.md"
+  },
+  {
+    "id": "R44",
+    "title": "MoLoRA: Boosting LLM-based End-to-end Speech Translation with Mixture of Low-rank Experts",
+    "authors": [],
+    "year": "2026",
+    "venue": "AAAI main",
+    "source_url": "https://ojs.aaai.org/index.php/AAAI/article/view/40769",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R44.md"
+  },
+  {
+    "id": "R45",
+    "title": "Tackling Data Scarcity in Speech Translation Using Zero-Shot Multilingual Machine Translation Techniques",
+    "authors": [],
+    "year": "2022",
+    "venue": "ICASSP 2022",
+    "source_url": "https://arxiv.org/abs/2201.11172",
+    "project_url": "https://github.com/TuAnh23/MultiModalST",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2201.11172",
+    "review": "reviews/R45.md"
+  },
+  {
+    "id": "R46",
+    "title": "Efficient Speech Translation with Dynamic Latent Perceivers",
+    "authors": [],
+    "year": "2023",
+    "venue": "ICASSP 2023",
+    "source_url": "https://upcommons.upc.edu/server/api/core/bitstreams/14925d66-02f9-442d-8f75-490e603206aa/content",
+    "project_url": "https://github.com/mt-upc/s2t-perceiver",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R46.md"
+  },
+  {
+    "id": "R47",
+    "title": "Bridging the Gaps of Both Modality and Language: Synchronous Bilingual CTC for Speech Translation and Speech Recognition",
+    "authors": [],
+    "year": "2024",
+    "venue": "ICASSP 2024",
+    "source_url": "https://arxiv.org/abs/2309.12234",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2309.12234",
+    "review": "reviews/R47.md"
+  },
+  {
+    "id": "R48",
+    "title": "Exploring Speech Recognition, Translation, and Understanding with Discrete Speech Units: A Comparative Study",
+    "authors": [],
+    "year": "2024",
+    "venue": "ICASSP 2024",
+    "source_url": "https://arxiv.org/abs/2309.15800",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2309.15800",
+    "review": "reviews/R48.md"
+  },
+  {
+    "id": "R49",
+    "title": "Cross-Modal Multi-Tasking for Speech-to-Text Translation via Hard Parameter Sharing",
+    "authors": [],
+    "year": "2024",
+    "venue": "ICASSP 2024",
+    "source_url": "https://arxiv.org/abs/2309.15826",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2309.15826",
+    "review": "reviews/R49.md"
+  },
+  {
+    "id": "R50",
+    "title": "Enhancing End-to-End Conversational Speech Translation Through Target Language Context Utilization",
+    "authors": [],
+    "year": "2024",
+    "venue": "ICASSP 2024",
+    "source_url": "https://arxiv.org/abs/2309.15686",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2309.15686",
+    "review": "reviews/R50.md"
+  },
+  {
+    "id": "R51",
+    "title": "M3ST: Mix at Three Levels for Speech Translation",
+    "authors": [],
+    "year": "2023",
+    "venue": "ICASSP 2023",
+    "source_url": "https://arxiv.org/abs/2212.03657",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2212.03657",
+    "review": "reviews/R51.md"
+  },
+  {
+    "id": "R52",
+    "title": "Soft Alignment of Modality Space for End-to-End Speech Translation",
+    "authors": [],
+    "year": "2024",
+    "venue": "ICASSP 2024",
+    "source_url": "https://arxiv.org/abs/2312.10952",
+    "project_url": "https://github.com/MuKai2000/S-Align",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2312.10952",
+    "review": "reviews/R52.md"
+  },
+  {
+    "id": "R53",
+    "title": "Zero-resource Speech Translation and Recognition with LLMs",
+    "authors": [],
+    "year": "2025",
+    "venue": "ICASSP 2025",
+    "source_url": "https://arxiv.org/abs/2412.18566",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2412.18566",
+    "review": "reviews/R53.md"
+  },
+  {
+    "id": "R54",
+    "title": "Transcribing and Translating, Fast and Slow: Joint Speech Translation and Recognition",
+    "authors": [],
+    "year": "2025",
+    "venue": "ICASSP 2025",
+    "source_url": "https://arxiv.org/abs/2412.15415",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2412.15415",
+    "review": "reviews/R54.md"
+  },
+  {
+    "id": "R55",
+    "title": "PHRASED: Phrase Dictionary Biasing for Speech Translation",
+    "authors": [],
+    "year": "2026",
+    "venue": "ICASSP 2026",
+    "source_url": "https://arxiv.org/abs/2506.09175",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2506.09175",
+    "review": "reviews/R55.md"
+  },
+  {
+    "id": "R56",
+    "title": "PROST-LLM: Progressively Enhancing the Speech-to-Speech Translation Capability in LLMs",
+    "authors": [],
+    "year": "2026",
+    "venue": "ICASSP 2026",
+    "source_url": "https://arxiv.org/abs/2601.16618",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2601.16618",
+    "review": "reviews/R56.md"
+  },
+  {
+    "id": "R57",
+    "title": "SpeechMapper: Speech-to-text Embedding Projector for LLMs",
+    "authors": [],
+    "year": "2026",
+    "venue": "ICASSP 2026",
+    "source_url": "https://arxiv.org/abs/2601.20417",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2601.20417",
+    "review": "reviews/R57.md"
+  },
+  {
+    "id": "R58",
+    "title": "Gradient-Informed Training for Low-Resource Multilingual Speech Translation",
+    "authors": [
+      "Ruiyan Sun",
+      "Satoshi Nakamura"
+    ],
+    "year": "2026",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2603.25836v1",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2603.25836v1",
+    "review": "reviews/R58.md"
+  },
+  {
+    "id": "R59",
+    "title": "Mitigating Structural Noise in Low-Resource S2TT: An Optimized Cascaded Nepali-English Pipeline with Punctuation Restoration",
+    "authors": [
+      "Tangsang Chongbang",
+      "Pranesh Pyara Shrestha",
+      "Amrit Sarki",
+      "Anku Jaiswal"
+    ],
+    "year": "2026",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2602.21647v2",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2602.21647v2",
+    "review": "reviews/R59.md"
+  },
+  {
+    "id": "R60",
+    "title": "NaijaS2ST: A Multi-Accent Benchmark for Speech-to-Speech Translation in Low-Resource Nigerian Languages",
+    "authors": [
+      "Marie Maltais",
+      "Yejin Jeon",
+      "Min Ma",
+      "Shamsuddeen Hassan Muhammad",
+      "Idris Abdulmumin",
+      "Maryam Ibrahim Mukhtar",
+      "Daud Abolade",
+      "Joel Okepefi"
+    ],
+    "year": "2026",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2604.16287v1",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2604.16287v1",
+    "review": "reviews/R60.md"
+  },
+  {
+    "id": "R61",
+    "title": "Hearing to Translate: The Effectiveness of Speech Modality Integration into LLMs",
+    "authors": [
+      "Sara Papi",
+      "Javier Garcia Gilabert",
+      "Zachary Hopton",
+      "Vilém Zouhar",
+      "Carlos Escolano",
+      "Gerard I. Gállego",
+      "Jorge Iranzo-Sánchez",
+      "Ahrii Kim"
+    ],
+    "year": "2025",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2512.16378v3",
+    "project_url": "https://github.com/sarapapi/hearing2translate",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2512.16378v3",
+    "review": "reviews/R61.md"
+  },
+  {
+    "id": "R62",
+    "title": "MCAT: Scaling Many-to-Many Speech-to-Text Translation with MLLMs to 70 Languages",
+    "authors": [
+      "Yexing Du",
+      "Kaiyuan Liu",
+      "Youcheng Pan",
+      "Bo Yang",
+      "Keqi Deng",
+      "Xie Chen",
+      "Yang Xiang",
+      "Ming Liu",
+      "Bin Qin",
+      "Yaowei Wang"
+    ],
+    "year": "2025",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2512.01512v2",
+    "project_url": "https://github.com/yxduir/m2m-70",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2512.01512v2",
+    "review": "reviews/R62.md"
+  },
+  {
+    "id": "R63",
+    "title": "SeaLLMs-Audio: Large Audio-Language Models for Southeast Asia",
+    "authors": [
+      "Chaoqun Liu",
+      "Mahani Aljunied",
+      "Guizhen Chen",
+      "Hou Pong Chan",
+      "Weiwen Xu",
+      "Yu Rong",
+      "Wenxuan Zhang"
+    ],
+    "year": "2025",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2511.01670v1",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2511.01670v1",
+    "review": "reviews/R63.md"
+  },
+  {
+    "id": "R64",
+    "title": "When Audio-LLMs Don't Listen: A Cross-Linguistic Study of Modality Arbitration",
+    "authors": [
+      "Jayadev Billa"
+    ],
+    "year": "2026",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2602.11488v2",
+    "project_url": "https://github.com/jb1999/alme-benchmark",
+    "category": "Reliability_Calibration_Robustness",
+    "arxiv_id": "2602.11488v2",
+    "review": "reviews/R64.md"
+  },
+  {
+    "id": "R65",
+    "title": "MiMo-Audio: Audio Language Models are Few-Shot Learners",
+    "authors": [
+      "Xiaomi LLM-Core Team",
+      " :",
+      "Dong Zhang",
+      "Gang Wang",
+      "Jinlong Xue",
+      "Kai Fang",
+      "Liang Zhao",
+      "Rui Ma",
+      "Shuhuai Ren",
+      "Shuo Liu",
+      "Tao Guo",
+      "Weiji Zhuang",
+      "Xin Zhang",
+      "Xingchen Song",
+      "Yihan Yan",
+      "Yongzhe He",
+      " Cici",
+      "Bowen Shen",
+      "Chengxuan Zhu",
+      "Chong Ma",
+      "Chun Chen",
+      "Heyu Chen",
+      "Jiawei Li",
+      "Lei Li",
+      "Menghang Zhu",
+      "Peidian Li",
+      "Qiying Wang",
+      "Sirui Deng",
+      "Weimin Xiong",
+      "Wenshan Huang",
+      "Wenyu Yang",
+      "Yilin Jiang",
+      "Yixin Yang",
+      "Yuanyuan Tian",
+      "Yue Ma",
+      "Yue Yu",
+      "Zihan Zhang",
+      "Zihao Yue",
+      "Bangjun Xiao",
+      "Bingquan Xia",
+      "Bofei Gao",
+      "Bowen Ye",
+      "Can Cai",
+      "Chang Liu",
+      "Chenhong He",
+      "Chunan Li",
+      "Dawei Zhu",
+      "Duo Zhang",
+      "Fengyuan Shi",
+      "Guoan Wang",
+      "Hailin Zhang",
+      "Hanglong Lv",
+      "Hanyu Li",
+      "Hao Tian",
+      "Heng Qu",
+      "Hongshen Xu",
+      "Houbin Zhang",
+      "Huaqiu Liu",
+      "Jiangshan Duo",
+      "Jianguang Zuo",
+      "Jianyu Wei",
+      "Jiebao Xiao",
+      "Jinhao Dong",
+      "Jun Shi",
+      "Junhao Hu",
+      "Kainan Bao",
+      "Kang Zhou",
+      "Linghao Zhang",
+      "Meng Chen",
+      "Nuo Chen",
+      "Peng Zhang",
+      "Qianli Chen",
+      "Qiantong Wang",
+      "Rang Li",
+      "Shaohui Liu",
+      "Shengfan Wang",
+      "Shicheng Li",
+      "Shihua Yu",
+      "Shijie Cao",
+      "Shimao Chen",
+      "Shuhao Gu",
+      "Weikun Wang",
+      "Wenhan Ma",
+      "Xiangwei Deng",
+      "Xing Yong",
+      "Xing Zhang",
+      "Xu Wang",
+      "Yifan Song",
+      "Yihao Zhao",
+      "Yingbo Zhao",
+      "Yizhao Gao",
+      "Yu Cheng",
+      "Yu Tu",
+      "Yudong Wang",
+      "Zhaojun Huang",
+      "Zhengju Tang",
+      "Zhenru Lin",
+      "Zhichao Song",
+      "Zhipeng Xu",
+      "Zhixian Zheng",
+      "Zihan Jiang"
+    ],
+    "year": "2025",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2512.23808v1",
+    "project_url": "https://github.com/XiaomiMiMo/MiMo-Audio",
+    "category": "SLM_Reasoning_Core",
+    "arxiv_id": "2512.23808v1",
+    "review": "reviews/R65.md"
+  },
+  {
+    "id": "R66",
+    "title": "Audio Flamingo 3: Advancing Audio Intelligence with Fully Open Large Audio Language Models",
+    "authors": [
+      "Arushi Goel",
+      "Sreyan Ghosh",
+      "Jaehyeon Kim",
+      "Sonal Kumar",
+      "Zhifeng Kong",
+      "Sang-gil Lee",
+      "Chao-Han Huck Yang",
+      "Ramani Duraiswami",
+      "Dinesh Manocha",
+      "Rafael Valle",
+      "Bryan Catanzaro"
+    ],
+    "year": "2025",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2507.08128",
+    "project_url": "https://github.com/NVIDIA/audio-flamingo",
+    "category": "SLM_Reasoning_Core",
+    "arxiv_id": "2507.08128",
+    "review": "reviews/R66.md"
+  },
+  {
+    "id": "R67",
+    "title": "SALMONN: Towards Generic Hearing Abilities for Large Language Models",
+    "authors": [
+      "Changli Tang",
+      "Wenyi Yu",
+      "Guangzhi Sun",
+      "Xianzhao Chen",
+      "Tian Tan",
+      "Wei Li",
+      "Lu Lu",
+      "Zejun Ma",
+      "Chao Zhang"
+    ],
+    "year": "2023",
+    "venue": "ArXiv",
+    "source_url": "https://arxiv.org/abs/2310.13289",
+    "project_url": "https://github.com/bytedance/SALMONN",
+    "category": "Tool_Based_Reasoning_Agents",
+    "arxiv_id": "2310.13289",
+    "review": "reviews/R67.md"
+  },
+  {
+    "id": "R68",
+    "title": "Turning Speech Language Models into Multilingual Listeners",
+    "authors": [
+      "Tolúlopé Ògúnrèmí",
+      "Dan Jurafsky",
+      "Christopher D. Manning",
+      "Ahmet Üstün",
+      "Martijn Bartelds"
+    ],
+    "year": "2025",
+    "venue": "openreview.net",
+    "source_url": "https://openreview.net/forum?id=cL3M1VwZyn",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R68.md"
+  }
+]
