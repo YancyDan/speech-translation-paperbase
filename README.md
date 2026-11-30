@@ -23,4 +23,6 @@
 
 改动发布工具时运行 `python3 scripts/build.py` 和 `python3 scripts/check.py --dist`。隔离 worktree 可用 `library.py --materials 路径` 在单独目录验证阅读台。
 
+工程边界、变更记录和待决事项见 [架构记录](ARCHITECTURE.md)。
+
 工具使用 Python 3.10 或以上版本和标准库。Mac 是主工作区。仅克隆公开仓库时，运行 `python3 scripts/build.py` 即可生成公开阅读页。

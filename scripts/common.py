@@ -1,7 +1,9 @@
 """Shared, PDF-independent public catalog validation."""
 from pathlib import Path
 from urllib.parse import urlsplit
-import json, re, unicodedata
+import json
+import re
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_SECTIONS = {
@@ -14,39 +16,86 @@ FIELDS = {'阅读优先级': 'priority', '专题': 'group', **REVIEW_SECTIONS}
 PUBLIC_FIELDS = {'id','title','authors','year','venue','source_url','project_url','category','arxiv_id','review'}
 PRIVATE_PATH = re.compile(r'(?:file://|/Users/[^/\s]+|(?<![A-Za-z0-9])[A-Za-z]:[\\/]|100\.(?:75|116)\.)')
 
+PRIORITIES = ('核心', '优先', '参考', '背景', '按需')
+EVIDENCE_FIELDS = {'缅语证据类型': 'burmeseKind', '缅语证据': 'burmeseEvidence'}
+LINK_LABELS = {'source_url': '论文原文', 'project_url': '代码或项目'}
+
+
 def public_url(value):
-    if not value: return ''
-    parsed = urlsplit(value)
-    if parsed.scheme != 'https' or not parsed.hostname or parsed.hostname in {'localhost','127.0.0.1'}:
-        raise ValueError('Only public HTTPS source/project URLs are supported')
+    if value:
+        parsed = urlsplit(value)
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.hostname in {'localhost', '127.0.0.1'}:
+            raise ValueError('Only public HTTPS source/project URLs are supported')
     return value
 
+
+def read_review(record):
+    number = record['id']
+    relative = f'reviews/{number}.md'
+    if record['review'] != relative:
+        raise ValueError(f'{number}: review must be {relative}')
+    path = ROOT / relative
+    if path.is_symlink() or path.parent.is_symlink():
+        raise ValueError(f'{number}: review must be a regular source file')
+    text = path.read_text(encoding='utf-8')
+    if not text.startswith(f'# {number} · {record["title"]}\n'):
+        raise ValueError(f'{number}: review title differs from metadata')
+    if PRIVATE_PATH.search(text):
+        raise ValueError(f'{number}: local information found in review')
+    for key, label in LINK_LABELS.items():
+        links = re.findall(r'\[' + label + r'\]\(([^)]+)\)', text)
+        expected = [record[key]] if record[key] else []
+        if links != expected:
+            raise ValueError(f'{number}: {label} must match catalog field {key}')
+    fields = {}
+    for label, key in (FIELDS | EVIDENCE_FIELDS).items():
+        values = re.findall(r'^\*\*' + label + r'\*\*[ \t]+(.+)$', text, re.M)
+        if len(values) > 1 or (label in FIELDS and not values):
+            raise ValueError(f'{number}: expected one {label} field')
+        fields[key] = values[0].strip() if values else ''
+        if values and not fields[key]:
+            raise ValueError(f'{number}: empty {label} field')
+    if fields['priority'] not in PRIORITIES:
+        raise ValueError(f'{number}: invalid reading priority')
+    if bool(fields['burmeseKind']) != bool(fields['burmeseEvidence']):
+        raise ValueError(f'{number}: Burmese evidence needs both kind and description')
+    return fields
+
+
 def load_catalog():
-    records = json.loads((ROOT/'data/papers.json').read_text(encoding='utf-8'))
-    if not isinstance(records,list) or not records: raise ValueError('The catalog must be a nonempty list')
+    catalog = ROOT / 'data/papers.json'
+    if catalog.is_symlink() or catalog.parent.is_symlink():
+        raise ValueError('The catalog must be a regular source file')
+    text = catalog.read_text(encoding='utf-8')
+    records = json.loads(text)
+    if not isinstance(records, list) or not records:
+        raise ValueError('The catalog must be a nonempty list')
+    if PRIVATE_PATH.search(text):
+        raise ValueError('Local information found in catalog')
+
     ids, titles, entries = set(), set(), []
     for item in records:
-        if set(item) != PUBLIC_FIELDS: raise ValueError(f'Unexpected metadata fields for {item.get("id")}')
+        if not isinstance(item, dict) or set(item) != PUBLIC_FIELDS:
+            raise ValueError(f'Unexpected metadata fields: {item!r}')
+        if not all(isinstance(item[key], str) for key in PUBLIC_FIELDS - {'authors'}):
+            raise ValueError(f'{item["id"]}: expected string metadata fields')
+        if not isinstance(item['authors'], list) or not all(isinstance(a, str) for a in item['authors']):
+            raise ValueError(f'{item["id"]}: authors must be a list of names')
         number, title = item['id'], item['title']
-        normalized = re.sub(r'\W+', '', unicodedata.normalize('NFKC',title).casefold())
-        if not re.fullmatch(r'R\d{2,}',number) or number in ids or normalized in titles: raise ValueError('Duplicate or invalid paper ID/title')
-        ids.add(number); titles.add(normalized)
-        if not isinstance(item['authors'],list) or not all(isinstance(a,str) for a in item['authors']): raise ValueError('authors must be a list of names')
-        review = ROOT/item['review']
-        if review.parent != ROOT/'reviews' or review.name != number+'.md': raise ValueError('Review paths must be reviews/Rxx.md')
-        text = review.read_text(encoding='utf-8')
-        if not text.startswith('# '+number+' · '+title+'\n'): raise ValueError(f'{number}: review title differs from metadata')
-        if PRIVATE_PATH.search(text) or PRIVATE_PATH.search(json.dumps(item,ensure_ascii=False)): raise ValueError(f'{number}: local information found in public material')
-        fields = {}
-        for label, key in FIELDS.items():
-            match = re.search(r'^\*\*'+re.escape(label)+r'\*\*\s+(.+)$',text,re.M)
-            if not match: raise ValueError(f'{number}: missing {label}')
-            fields[key] = match[1].strip()
-        if fields['priority'] not in {'核心','优先','参考','背景','按需'}: raise ValueError(f'{number}: invalid reading priority')
-        evidence = {}
-        for label, key in [('缅语证据类型','burmeseKind'),('缅语证据','burmeseEvidence')]:
-            match = re.search(r'^\*\*'+label+r'\*\*\s+(.+)$',text,re.M)
-            evidence[key] = match[1].strip() if match else ''
-        entries.append({'id':number,'title':title,'year':item['year'],'venue':item['venue'],**fields,**evidence,'source':public_url(item['source_url']),'project':public_url(item['project_url']),'authors':item['authors']})
-    if {p.stem for p in (ROOT/'reviews').glob('R*.md')} != ids: raise ValueError('Reviews and catalog IDs differ')
+        normalized = re.sub(r'\W+', '', unicodedata.normalize('NFKC', title).casefold())
+        if not re.fullmatch(r'R[0-9]{2,}', number) or number in ids:
+            raise ValueError(f'Duplicate or invalid paper ID: {number}')
+        if not normalized or normalized in titles:
+            raise ValueError(f'Duplicate or invalid title: {title}')
+        ids.add(number)
+        titles.add(normalized)
+        entries.append({
+            'id': number, 'title': title, 'year': item['year'], 'venue': item['venue'],
+            **read_review(item),
+            'source': public_url(item['source_url']),
+            'project': public_url(item['project_url']),
+            'authors': item['authors'],
+        })
+    if {p.stem for p in (ROOT / 'reviews').glob('R*.md')} != ids:
+        raise ValueError('Reviews and catalog IDs differ')
     return records, entries

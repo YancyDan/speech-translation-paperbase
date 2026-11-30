@@ -4,6 +4,7 @@ import re
 import tempfile
 import unittest
 from urllib.parse import unquote
+from unittest.mock import patch
 
 from build import render_site, write_site
 from check import check_dist
@@ -58,6 +59,28 @@ class PublicationContracts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'linked output'):
                 write_site(root, {'assets/app.js': b'test'})
             self.assertFalse((root / 'private/app.js').exists())
+
+
+class CatalogContracts(unittest.TestCase):
+    def test_readable_markdown_links_must_match_catalog(self):
+        records, _ = load_catalog()
+        record = records[0]
+        review = (ROOT / record['review']).read_text()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'data').mkdir()
+            (root / 'reviews').mkdir()
+            (root / 'data/papers.json').write_text(json.dumps([record]))
+            path = root / record['review']
+            with patch('common.ROOT', root):
+                path.write_text(review)
+                load_catalog()
+                path.write_text(review.replace(record['source_url'], 'https://example.org/stale'))
+                with self.assertRaisesRegex(ValueError, 'source_url'):
+                    load_catalog()
+                path.write_text(review + '\n**具体方法** 重复字段\n')
+                with self.assertRaisesRegex(ValueError, '具体方法'):
+                    load_catalog()
 
 
 if __name__ == '__main__':
