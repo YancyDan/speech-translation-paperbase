@@ -1,7 +1,19 @@
 # Speech LLM & Speech Translation PaperBase
 
-[Maintenance guide in Chinese](README.md) · [Public reading site](https://yancydan.github.io/speech-translation-paperbase/)
+[Open PaperBase on GitHub Pages](https://yancydan.github.io/speech-translation-paperbase/) · [中文](README.md)
 
-The Mac checkout is the primary workspace. Each catalog entry in `data/papers.json` links a stable paper ID to its source and a Markdown analysis in `reviews/`. The Burmese view collects papers with Burmese experimental evidence. Local full texts live in `papers/`, and cross-paper research notes live in `research/`.
+PaperBase covers 76 papers on speech language models and speech translation across nine topics, with a dedicated view for papers that report Burmese experimental evidence. Search by title, author, method, or dataset. Each structured review covers the research question, architecture, experiments, limitations, and takeaways.
 
-Run `python3 scripts/library.py` with Python 3.10+ and open `.preview/index.html` to search papers and open PDFs on the Mac. Drop PDFs into `papers/` with their paper IDs as filenames, such as `R69.pdf`, and rebuild the reading desk. Run `python3 scripts/build.py` followed by `python3 scripts/check.py --dist` to check the public build. Pages publishes only `dist/`.
+Open the official paper and available project links from the reader, copy a BibTeX citation, or share a link directly to an entry.
+
+## Contribute a paper
+
+1. Check for duplicates by title and official URL. Add the next stable ID and verified publication details to [data/papers.json](data/papers.json).
+2. Add the matching `Rxx.md` in [reviews/](reviews/). Follow the existing review format and cite the metrics, evaluation conditions, and relevant locations in the paper.
+3. Run these checks with Python 3.10 or later and open a pull request.
+
+```sh
+python3 scripts/check.py && python3 scripts/build.py && python3 scripts/check.py --dist
+```
+
+GitHub Actions validates and publishes `dist/`.

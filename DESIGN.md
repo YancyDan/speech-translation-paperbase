@@ -23,7 +23,7 @@ Every implementation and review must reject:
 3. **No Marketing Slop**
    - No decorative hero gradients, glassmorphism, rainbow neon tags, or distracting scroll animations.
 4. **Zero External Runtime Dependencies**
-   - No CDN fonts or external JS frameworks; the site must render identically and instantaneously both on GitHub Pages and offline on Mac (`.preview/index.html`).
+   - Use system fonts and browser-native JavaScript to keep the GitHub Pages reader light.
 
 ---
 

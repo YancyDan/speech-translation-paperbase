@@ -3,13 +3,11 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
-from urllib.parse import unquote
 from unittest.mock import patch
 
 from build import render_site, write_site
 from check import check_dist
 from common import PRIVATE_PATH, ROOT, load_catalog, parse_review
-from library import desk
 
 
 def embedded_catalog(page):
@@ -17,25 +15,16 @@ def embedded_catalog(page):
 
 
 class PublicationContracts(unittest.TestCase):
-    def test_offline_and_public_outputs_are_independent(self):
+    def test_reader_publishes_public_catalog_and_about_link(self):
         records, entries = load_catalog()
         public = render_site(records, entries)
-        with tempfile.TemporaryDirectory() as temp:
-            materials = Path(temp)
-            (materials / 'papers').mkdir()
-            paper = entries[0]['id']
-            (materials / 'papers' / f'{paper}.pdf').write_bytes(b'%PDF-test')
-            desk(materials)
-            preview = materials / '.preview'
-            local = embedded_catalog((preview / 'index.html').read_text())
-            self.assertEqual(local[0]['pdf'], f'../papers/{paper}.pdf')
-            self.assertNotIn('pdf', local[1])
-            self.assertTrue((preview / unquote(local[0]['note'])).resolve().samefile(
-                ROOT / 'reviews' / f'{paper}.md'))
-            self.assertTrue((preview / 'assets/app.js').is_file())
-            self.assertEqual((materials / 'papers' / f'{paper}.pdf').read_bytes(), b'%PDF-test')
-        self.assertEqual(render_site(records, entries), public)
-        for row in embedded_catalog(public['index.html'].decode()):
+        page = public['index.html'].decode()
+        self.assertIn('<a href="about.html">关于文献库</a>', page)
+        self.assertIn('about.html', public)
+        payload = embedded_catalog(page)
+        self.assertEqual(payload, entries)
+        self.assertEqual(json.loads(public['data/papers.json']), records)
+        for row in payload:
             self.assertFalse({'pdf', 'note'} & row.keys())
 
     def test_modified_or_extra_files_fail_publication(self):

@@ -39,18 +39,14 @@ def review_markup(text):
     return ''.join(blocks)
 
 
-def render_site(records, entries, research_link=None):
+def render_site(records, entries):
     template = (ROOT / 'web/index.html').read_text(encoding='utf-8')
     payload = json.dumps(entries, ensure_ascii=False, indent=2).replace('<', r'\u003c')
-    about = '<a href="about.html">关于</a>'
-    if research_link:
-        about = f'<a href="{html.escape(research_link, quote=True)}">研究手记</a>'
     sections = '\n      '.join(
         f'<section class="chapter" data-field="{key}"><h3>{html.escape(label)}</h3><div></div></section>'
         for label, key in REVIEW_SECTIONS.items()
     )
     slots = {
-        '{{ABOUT_LINK}}': about,
         '{{PRIORITIES}}': html.escape(json.dumps(PRIORITIES, ensure_ascii=False), quote=True),
         '{{REVIEW_SECTIONS}}': sections,
         '{{PAPER_DATA}}': payload,

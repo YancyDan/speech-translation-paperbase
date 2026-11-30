@@ -223,8 +223,6 @@ function buildReader(paper) {
   const actions = element('div', 'actions');
   if (paper.source) actions.append(actionLink('原文 ↗', paper.source));
   if (paper.project) actions.append(actionLink('代码 ↗', paper.project));
-  if (paper.pdf) actions.append(actionLink('本地 PDF ↗', paper.pdf));
-  if (paper.note) actions.append(actionLink('笔记源文件', paper.note));
   const feedback = element('span', 'copy-feedback');
   feedback.setAttribute('role', 'status');
   const share = new URL(route(paper.id), location.href).href;
