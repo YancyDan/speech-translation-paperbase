@@ -1037,5 +1037,163 @@
     "category": "Low_Resource_Speech_Translation",
     "arxiv_id": "",
     "review": "reviews/R68.md"
+  },
+  {
+    "id": "R69",
+    "title": "SEP-ST: Incorporating Speech Entity Prompt Into Large Language Models for Speech Translation",
+    "authors": [
+      "Fei OuYang",
+      "Linqin Wang",
+      "Zhengtao Yu"
+    ],
+    "year": "2026",
+    "venue": "ICASSP 2026",
+    "source_url": "https://doi.org/10.1109/ICASSP55912.2026.11464222",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R69.md"
+  },
+  {
+    "id": "R70",
+    "title": "Leveraging Unit Language Guidance to Advance Speech Modeling in Textless Speech-to-Speech Translation",
+    "authors": [
+      "Yuhao Zhang",
+      "Xiangnan Ma",
+      "Kaiqi Kou",
+      "Peizhuo Liu",
+      "Weiqiao Shan",
+      "Benyou Wang",
+      "Tong Xiao",
+      "Yuxin Huang",
+      "Zhengtao Yu",
+      "Jingbo Zhu"
+    ],
+    "year": "2025",
+    "venue": "Findings of ACL 2025",
+    "source_url": "https://aclanthology.org/2025.findings-acl.75/",
+    "project_url": "https://github.com/xiaozhang521/Unit_Language",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2505.15333",
+    "review": "reviews/R70.md"
+  },
+  {
+    "id": "R71",
+    "title": "MTP-S2UT: Enhancing Speech-to-Speech Translation Quality with Multi-Token Prediction",
+    "authors": [
+      "Jianjin Wang",
+      "Runsong Zhao",
+      "Xiaoqian Liu",
+      "Yuan Ge",
+      "Ziqiang Xu",
+      "Tong Xiao",
+      "Shengxiang Gao",
+      "Zhengtao Yu",
+      "Jingbo Zhu"
+    ],
+    "year": "2026",
+    "venue": "ICASSP 2026",
+    "source_url": "https://doi.org/10.1109/ICASSP55912.2026.11461575",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "2510.10003",
+    "review": "reviews/R71.md"
+  },
+  {
+    "id": "R72",
+    "title": "SECodec: Structural Entropy-based Compressive Speech Representation Codec for Speech Language Models",
+    "authors": [
+      "Linqin Wang",
+      "Yaping Liu",
+      "Zhengtao Yu",
+      "Shengxiang Gao",
+      "Cunli Mao",
+      "Yuxin Huang",
+      "Wenjun Wang",
+      "Ling Dong"
+    ],
+    "year": "2025",
+    "venue": "AAAI 2025",
+    "source_url": "https://ojs.aaai.org/index.php/AAAI/article/download/34726/36881",
+    "project_url": "",
+    "category": "SLM_Reasoning_Core",
+    "arxiv_id": "2501.00018",
+    "review": "reviews/R72.md"
+  },
+  {
+    "id": "R73",
+    "title": "Content-Preserving Speech Representation Learning Via Adaptive Segment-Level Alignment",
+    "authors": [
+      "Ling Dong",
+      "Wenjun Wang",
+      "Zhengtao Yu",
+      "Yan Xiang",
+      "Yantuan Xian",
+      "Yuxin Huang"
+    ],
+    "year": "2026",
+    "venue": "ICASSP 2026",
+    "source_url": "https://doi.org/10.1109/ICASSP55912.2026.11462234",
+    "project_url": "",
+    "category": "Reliability_Calibration_Robustness",
+    "arxiv_id": "",
+    "review": "reviews/R73.md"
+  },
+  {
+    "id": "R74",
+    "title": "Integrating Speech Self-Supervised Learning Models and Large Language Models for ASR",
+    "authors": [
+      "Ling Dong",
+      "Zhengtao Yu",
+      "Wenjun Wang",
+      "Yuxin Huang",
+      "Shengxiang Gao",
+      "Guojiang Zhou"
+    ],
+    "year": "2024",
+    "venue": "Interspeech 2024",
+    "source_url": "https://www.isca-archive.org/interspeech_2024/dong24_interspeech.html",
+    "project_url": "",
+    "category": "SLM_Reasoning_Core",
+    "arxiv_id": "",
+    "review": "reviews/R74.md"
+  },
+  {
+    "id": "R75",
+    "title": "CRAF:Cross-Modal Representation Alignment and Fusion for Speech Translation",
+    "authors": [
+      "Zhenbei Guo",
+      "Wenzhou Wu",
+      "Hua Lai",
+      "Yan Xiang",
+      "Yuxin Huang",
+      "Zhengtao Yu"
+    ],
+    "year": "2025",
+    "venue": "CCL 2025",
+    "source_url": "https://aclanthology.org/2025.ccl-1.78/",
+    "project_url": "https://github.com/wu-wen-zhou/first/tree/master",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R75.md"
+  },
+  {
+    "id": "R76",
+    "title": "SeDA-RL: A Semantic-Aware Reinforcement Learning Method for Speech Translation",
+    "authors": [
+      "Songtao Yang",
+      "Fei Ouyang",
+      "Linqin Wang",
+      "Shengxiang Gao",
+      "Zhengtao Yu",
+      "Kaidi Zhu"
+    ],
+    "year": "2026",
+    "venue": "Data Intelligence",
+    "source_url": "https://doi.org/10.3724/2096-7004.di.2026.0610",
+    "project_url": "",
+    "category": "Low_Resource_Speech_Translation",
+    "arxiv_id": "",
+    "review": "reviews/R76.md"
   }
 ]
