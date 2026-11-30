@@ -9,7 +9,7 @@
   <title>研究文献库 · PaperBase</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-priorities="{{PRIORITIES}}">
   <header class="shell">
     <div class="header-bar">
       <a class="wordmark" href="#catalog">PaperBase</a>
@@ -92,10 +92,7 @@
       <p class="reading-meta"></p>
       <div class="reference-links"></div>
       <section class="evidence" hidden><h3></h3><p></p></section>
-      <section class="chapter"><h3>研究问题与动机</h3><p data-field="motivation"></p></section>
-      <section class="chapter"><h3>具体方法</h3><p data-field="method"></p></section>
-      <section class="chapter"><h3>实验设计与主要结论</h3><p data-field="result"></p></section>
-      <section class="chapter"><h3>局限与项目启发</h3><p data-field="relevance"></p></section>
+      {{REVIEW_SECTIONS}}
     </article>
   </template>
 

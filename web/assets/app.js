@@ -1,5 +1,5 @@
 const papers = JSON.parse(document.querySelector('#paper-data').textContent);
-    const ranks = ['核心', '优先', '参考', '背景', '按需'];
+    const ranks = JSON.parse(document.body.dataset.priorities);
     const $ = selector => document.querySelector(selector);
     const narrow = matchMedia('(max-width: 800px)');
     const query = $('#query');

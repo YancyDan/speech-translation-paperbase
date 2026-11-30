@@ -5,18 +5,30 @@ import io
 import json
 import os
 import tempfile
-from common import ROOT, REVIEW_SECTIONS, load_catalog
+from common import PRIORITIES, ROOT, REVIEW_SECTIONS, load_catalog
 
 DIST = ROOT / 'dist'
 
 
 def render_site(records, entries, research_link=False):
     template = (ROOT / 'web/index.html').read_text(encoding='utf-8')
-    if template.count('{{PAPER_DATA}}') != 1 or template.count('{{ABOUT_LINK}}') != 1:
-        raise ValueError('Reader template requires one data and one about placeholder')
     payload = json.dumps(entries, ensure_ascii=False, indent=2).replace('<', r'\u003c')
     about = '<a href="research/README.md">研究手记</a>' if research_link else '<a href="about.html">关于文献库</a>'
-    page = template.replace('{{ABOUT_LINK}}', about).replace('{{PAPER_DATA}}', payload)
+    sections = '\n      '.join(
+        f'<section class="chapter"><h3>{html.escape(label)}</h3><p data-field="{key}"></p></section>'
+        for label, key in REVIEW_SECTIONS.items()
+    )
+    slots = {
+        '{{ABOUT_LINK}}': about,
+        '{{PRIORITIES}}': html.escape(json.dumps(PRIORITIES, ensure_ascii=False), quote=True),
+        '{{REVIEW_SECTIONS}}': sections,
+        '{{PAPER_DATA}}': payload,
+    }
+    for slot, value in slots.items():
+        if template.count(slot) != 1:
+            raise ValueError(f'Reader template requires exactly one {slot}')
+        template = template.replace(slot, value)
+    page = template
     files = {
         'index.html': page.encode(),
         'assets/style.css': (ROOT / 'web/assets/style.css').read_bytes(),
