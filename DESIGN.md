@@ -82,10 +82,12 @@ All colors are defined as CSS custom properties in `web/assets/style.css`. Defau
 
 ### 5.1 Top Header (Single Quiet Bar)
 - Left: Wordmark (`PaperBase`) + primary view switcher (`全部文献` with count, `缅甸语专题` with count).
-- Right: Subtle text links (`逐篇总览`, `CSV`, `关于` or local `研究手记`, Dark/Light toggle button).
+- Right: Dark/Light theme toggle.
+- Footer: Quiet links to `逐篇总览`, `CSV`, `关于` or local `研究手记`, and GitHub.
 - Bottom separation: One hairline `--divider`. Zero background banner or heavy hero block.
 
 ### 5.2 Compact Filter Strip (No Boxed Form Controls)
+- Both views share the same filter strip and workspace. Burmese evidence appears within the paper reader in `缅甸语专题`.
 - **Row 1**: Borderless soft-filled search bar (`--bg-subtle`, radius `8px`, placeholder with `/` shortcut hint) + inline borderless dropdowns (年份, 优先级, 排序) + `仅看开源代码` toggle chip + live match counter & `清除` link.
 - **Row 2**: Horizontal **topic chips** (`全部专题` + 9 topics with counts). Chips are borderless tonal pills (`--bg-subtle` inactive → `--bg-accent-soft` + `--accent` text active).
 

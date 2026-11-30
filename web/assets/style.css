@@ -66,24 +66,25 @@ mark { background: var(--mark-bg); color: inherit; }
 
 .top-bar { border-bottom: 1px solid var(--divider); }
 
-.header-content, .views, .utilities {
+.header-content, .views, .footer-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
 }
 
 .header-content { gap: 8px 26px; min-height: 62px; padding-block: 8px; }
-.views, .utilities { gap: 4px 18px; font-size: 0.8125rem; }
-.utilities { margin-inline-start: auto; }
-.views a, .utilities a, .utilities button { padding-block: 6px; color: var(--ink-secondary); text-decoration: none; }
+.views, .footer-links { gap: 4px 18px; font-size: 0.8125rem; }
+#theme-toggle { margin-inline-start: auto; font-size: 0.8125rem; }
+.views a, .footer-links a, #theme-toggle { padding-block: 6px; color: var(--ink-secondary); text-decoration: none; }
 .wordmark { color: var(--ink-primary); font: 700 1.5rem / 1 var(--serif); text-decoration: none; }
-.views a[aria-current="page"], .views a:hover, .utilities a:hover, .utilities button:hover { color: var(--accent); }
+.views a[aria-current="page"], .views a:hover, .footer-links a:hover, #theme-toggle:hover { color: var(--accent); }
 .views a[aria-current="page"] { font-weight: 650; }
 .views .count { margin-inline-start: 3px; }
 
 .catalog { padding-block: 20px 40px; }
+.site-footer { border-block-start: 1px solid var(--divider); }
+.footer-links { padding-block: 12px; }
 .filters { margin-block-end: 18px; }
-.scope-note { margin-block-end: 10px; color: var(--ink-secondary); font-size: 0.8125rem; }
 .filter-strip, .filter-status, .topics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .filter-strip { gap: 8px 12px; }
 .filter-status { margin-inline-start: auto; color: var(--ink-secondary); font-size: 0.8125rem; }
@@ -245,8 +246,9 @@ mark { background: var(--mark-bg); color: inherit; }
 }
 
 @media (max-width: 480px) {
-  .header-content { gap: 4px 12px; }
-  .utilities { flex-basis: 100%; margin-inline-start: 0; }
+  .header-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .views { grid-column: 1 / -1; grid-row: 2; }
+  #theme-toggle { grid-column: 2; grid-row: 1; }
   .search { flex-basis: 100%; }
   .filter-status { margin-inline-start: 0; }
 }

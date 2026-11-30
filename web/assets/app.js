@@ -351,7 +351,6 @@ function syncRoute() {
     if (current) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
-  $('burmese-note').hidden = !burmese;
   back.href = route();
   renderFilters();
   if (narrow.matches && selectedId) window.scrollTo(0, 0);

@@ -25,18 +25,12 @@
         <a href="#catalog" id="all-tab">全部文献 <span class="count"></span></a>
         <a href="#burmese" id="burmese-tab">缅甸语专题 <span class="count"></span></a>
       </nav>
-      <nav class="utilities" aria-label="文献库工具">
-        <a href="reading-guide.html">逐篇总览</a>
-        <a href="master_table.csv">CSV</a>
-        {{ABOUT_LINK}}
-        <button type="button" id="theme-toggle" aria-pressed="false">深色</button>
-      </nav>
+      <button type="button" id="theme-toggle" aria-pressed="false">深色</button>
     </div>
   </header>
   <main class="shell catalog">
     <h1 class="sr-only">语音大模型与语音翻译文献库</h1>
     <section class="filters" id="filters" aria-label="文献筛选">
-      <p id="burmese-note" class="scope-note" hidden>按原文标注缅甸语证据，涵盖真实语音、合成语音辅助和纯文本实验。</p>
       <form class="filter-strip" id="controls" role="search">
         <div class="search">
           <label class="sr-only" for="query">搜索文献</label>
@@ -67,6 +61,14 @@
     </div>
     <noscript><p>使用浏览器查看目录需要 JavaScript，也可以打开<a href="reading-guide.html">逐篇总览</a>。</p></noscript>
   </main>
+  <footer class="site-footer">
+    <nav class="shell footer-links" aria-label="文献库工具">
+      <a href="reading-guide.html">逐篇总览</a>
+      <a href="master_table.csv">CSV</a>
+      {{ABOUT_LINK}}
+      <a href="https://github.com/YancyDan/speech-translation-paperbase">GitHub</a>
+    </nav>
+  </footer>
   <template id="chapters">
       {{REVIEW_SECTIONS}}
   </template>
