@@ -3,6 +3,7 @@ const papers = JSON.parse(document.querySelector('#paper-data').textContent);
     const $ = selector => document.querySelector(selector);
     const narrow = matchMedia('(max-width: 800px)');
     const query = $('#query');
+    const field = $('#field');
     const topic = $('#topic');
     const evidence = $('#evidence');
     const sort = $('#sort');
@@ -19,7 +20,7 @@ const papers = JSON.parse(document.querySelector('#paper-data').textContent);
     const normalize = value => value.normalize('NFKC').toLowerCase();
     for (const paper of papers) {
       paper.searchText = normalize([
-        paper.id, paper.title, paper.year, paper.venue, paper.group,
+        paper.id, paper.title, ...paper.authors, paper.year, paper.venue, paper.group,
         paper.motivation, paper.method, paper.result, paper.relevance, paper.burmeseEvidence,
       ].join(' '));
     }
@@ -61,7 +62,7 @@ const papers = JSON.parse(document.querySelector('#paper-data').textContent);
       scope = burmese ? papers.filter(paper => paper.burmeseKind) : papers;
       $('#burmese-note').hidden = !burmese;
       $('#evidence-field').hidden = !burmese;
-      options(topic, scope.map(paper => paper.group), 'All topics');
+      options(topic, scope.map(paper => paper.group), '全部专题');
       options(evidence, scope.map(paper => paper.burmeseKind), '全部证据', {
         '真实语音翻译': '真实语音',
         '合成语音辅助文本翻译': '合成语音辅助',
@@ -87,6 +88,11 @@ const papers = JSON.parse(document.querySelector('#paper-data').textContent);
         paper.id, paper.year, paper.venue, paper.group, paper.priority,
       ].filter(Boolean).join(' · ');
       const links = pane.querySelector('.reference-links');
+      if (paper.note) {
+        if (paper.pdf) links.append(makeLink(paper.pdf, '本地 PDF'));
+        else links.append(document.createTextNode('本地暂无 PDF '));
+        links.append(makeLink(paper.note, '阅读笔记源文件'));
+      }
       if (paper.source) links.append(makeLink(paper.source, '原文页面'));
       if (paper.project) links.append(makeLink(paper.project, '代码或项目'));
       if (burmese && paper.burmeseEvidence) {
@@ -132,7 +138,11 @@ const papers = JSON.parse(document.querySelector('#paper-data').textContent);
       const available = scope.filter(paper =>
         (!topic.value || paper.group === topic.value) &&
         (!evidence.value || paper.burmeseKind === evidence.value) &&
-        terms.every(term => paper.searchText.includes(term))
+        terms.every(term => {
+          if (!field.value) return paper.searchText.includes(term);
+          const value = field.value === 'result' ? [paper.result, paper.burmeseEvidence].join(' ') : paper[field.value];
+          return normalize(value).includes(term);
+        })
       );
       const filtered = available.filter(paper => !priority || paper.priority === priority).sort(comparators[sort.value]);
       for (const [rank, button] of facets) {
@@ -142,7 +152,7 @@ const papers = JSON.parse(document.querySelector('#paper-data').textContent);
         button.textContent = rank ? rank + ' ' + count : '全部优先级';
       }
       status.textContent = '显示 ' + filtered.length + ' / ' + scope.length + ' 篇';
-      reset.hidden = !(terms.length || topic.value || evidence.value || priority || sort.value !== 'priority');
+      reset.hidden = !(terms.length || field.value || topic.value || evidence.value || priority || sort.value !== 'priority');
 
       if (!filtered.some(paper => paper.id === selected)) selected = narrow.matches ? '' : (filtered[0]?.id ?? '');
       const resolved = filtered.find(paper => paper.id === selected);
@@ -161,7 +171,7 @@ const papers = JSON.parse(document.querySelector('#paper-data').textContent);
 
     form.addEventListener('submit', event => event.preventDefault());
     query.addEventListener('input', render);
-    for (const control of [topic, evidence, sort]) control.addEventListener('change', render);
+    for (const control of [field, topic, evidence, sort]) control.addEventListener('change', render);
     reset.addEventListener('click', () => {
       clearFilters();
       render();

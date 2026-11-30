@@ -1,11 +1,7 @@
-# Speech Translation PaperBase
+# PaperBase
 
-此目录是公开网站仓库。本文件更新本仓库内的维护规则；同级备份及其他研究目录不受影响。
-
-- 公开元数据唯一入口是 `data/papers.json`，逐篇分析在 `reviews/Rxx.md`。保留稳定编号，新增文献用下一个编号。
-- `web/` 为网页源码；`scripts/build.py` 从公开资料生成 `dist/`，不依赖 PDF。
-- `local/` 仅限本机，存放按论文标题命名的 PDF、PDF 索引和迁移前原始资料。始终被 Git 忽略，禁止上传。
-- 禁止公开本机路径、Zotero 内部字段、私钥、令牌、内部研究计划或未发表实验记录。
-- 更改后运行 `python scripts/check.py`、`python scripts/build.py`、`python scripts/check.py --dist`。本机涉及 PDF 整理时额外运行 `python scripts/check.py --local-pdfs`。
-- 发布只上传 `dist/` 的白名单文件；绝不把仓库根目录或 `local/` 作为 Pages artifact。
-- 原始 `manifest.json` 等存于 `local/archive/` 保持来源可追溯。当前公开字段和流程以本文件及 README 为准。
+- Mac 是主维护工作区。书目唯一来源是 `data/papers.json`，公开分析在 `reviews/Rxx.md`。保持编号稳定，新增时取下一编号。
+- 原文按论文编号放在 `../paperbase-materials/papers/`，例如 `R69.pdf`。允许先收录书目和笔记。原始快照在 `../paperbase-materials/archive/legacy/`。
+- 跨论文对照、研究计划和未验证的想法在 `../paperbase-materials/research/` 维护。引用论文编号和页码或表号，标明实验方向、指标和可比条件。
+- 修改后运行 `python3 scripts/library.py` 和 `python3 scripts/check.py --dist`。独立的公开构建用 `python3 scripts/build.py`，仅部署 `dist/` 白名单产物。
+- `../paperbase-materials/` 位于 PaperBase 仓库外，由 Research 的 Git 忽略。PDF、机器路径、Zotero 内部字段、凭据、内部计划和未发表实验记录禁止上传。

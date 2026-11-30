@@ -42,5 +42,7 @@ def load_catalog():
             match = re.search(r'^\*\*'+label+r'\*\*\s+(.+)$',text,re.M)
             evidence[key] = match[1].strip() if match else ''
         entries.append({'id':number,'title':title,'year':item['year'],'venue':item['venue'],**fields,**evidence,'source':public_url(item['source_url']),'project':public_url(item['project_url'])})
+    for record, entry in zip(records, entries):
+        entry['authors'] = record['authors']
     if {p.stem for p in (ROOT/'reviews').glob('R*.md')} != ids: raise ValueError('Reviews and catalog IDs differ')
     return records, entries

@@ -6,7 +6,7 @@
   <meta name="generator" content="Kami">
   <meta name="description" content="中英缅低资源语音翻译文献与原文核对。">
   <meta name="theme-color" content="#f5f4ed">
-  <title>低资源语音翻译 · PaperBase</title>
+  <title>研究文献库 · PaperBase</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -20,8 +20,8 @@
       </nav>
     </div>
     <div class="intro">
-      <h1>低资源语音翻译文献库</h1>
-      <p>中英缅研究目录。按主题找论文，逐篇读懂问题、方法与实验。</p>
+      <h1>研究文献库</h1>
+      <p>当前专题包括中英缅低资源语音翻译。按论文找原文，按研究问题查方法、实验和局限。</p>
     </div>
   </header>
   <main class="shell">
@@ -34,9 +34,12 @@
     <section class="index-controls" aria-label="文献筛选">
       <form class="fields" id="controls">
         <label class="field">搜索文献
-          <input id="query" type="search" placeholder="标题、方法、作者所用模型…" autocomplete="off">
+          <input id="query" type="search" placeholder="论文编号、作者、方法或数据集" autocomplete="off">
         </label>
-        <label class="field topic-field">Topic
+        <label class="field">检索范围
+          <select id="field"><option value="">全部内容</option><option value="method">具体方法</option><option value="result">实验与数据集</option><option value="relevance">局限与研究启发</option></select>
+        </label>
+        <label class="field topic-field">专题
           <select id="topic"><option value="">All topics</option></select>
         </label>
         <label class="field" id="evidence-field" hidden>缅语证据

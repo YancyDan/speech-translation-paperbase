@@ -1,39 +1,24 @@
-# Speech Translation PaperBase
+# PaperBase 研究文献库
 
-中英缅低资源语音翻译文献分析与阅读网站。收录 68 篇文献：64 篇低资源语音翻译研究和 4 篇背景研究。
+[打开 Mac 阅读台](../paperbase-materials/index.html) · [研究手记](../paperbase-materials/research/README.md) · [公开网站](https://yancydan.github.io/speech-translation-paperbase/)
 
-**网站：** https://yancydan.github.io/speech-translation-paperbase/
+在阅读台输入题名、作者或编号，点一篇论文即可读分析、开本地 PDF 或访问官方来源。找实验对标时，例如输入 `FLEURS`，把检索范围切到「实验与数据集」。跨论文的比较、未验证的想法和研究计划从研究手记进入。
 
-## 内容与维护
+## 一篇论文放在哪里
 
-- `data/papers.json`：公开书目信息、原文链接和稳定编号。
-- `reviews/Rxx.md`：动机、方法、实验与局限；支持主题、优先级和缅甸语证据检索。
-- `web/`：页面模板、样式和交互逻辑。
-- `scripts/`：纯 Python 标准库检查与构建，无需安装前端依赖。
-- `dist/`：构建产物，由 GitHub Actions 部署，不提交 Git。
-- `local/`：本机资料区，始终被 Git 忽略；源 PDF 不进入仓库或网站。
+| 内容 | 维护位置 |
+| --- | --- |
+| 题名、作者、年份和官方来源 | [data/papers.json](data/papers.json)，每篇一个稳定编号 |
+| 阅读分析、方法、实验条件、局限和引用页码 | [reviews/](reviews/)，每篇一份 `R编号.md` |
+| 本地全文 | `../paperbase-materials/papers/`，通过阅读台或编号打开 |
+| 对多篇论文的比较和自己的想法 | `../paperbase-materials/research/`，按研究问题写 Markdown 并引用论文编号 |
 
-## 本地预览
+`../paperbase-materials/archive/legacy/` 保存迁移前快照，供追溯旧记录。`web/` 和 `scripts/` 用于维护阅读工具，`dist/` 是自动生成的公开网站。GitHub Pages 只接收构建后的公开内容。
 
-需要 Python 3.10 或更新版本。在本仓库目录执行：
+## 收录和更新
 
-```sh
-python scripts/check.py
-python scripts/build.py
-python scripts/check.py --dist
-python -m http.server 8768 --bind 127.0.0.1 --directory dist
-```
+1. 按标题或官方链接查重。在书目追加下一个编号，复制一份已有笔记到 `reviews/`，填写同一编号、题名和各栏内容。数值标明页码、数据集、语向和指标。
+2. 有全文时直接放进 `../paperbase-materials/papers/`，文件名用论文编号，例如 `R69.pdf`。
+3. 更新书目、笔记或 PDF 后运行 `python3.12 scripts/library.py` 刷新 Mac 阅读台和公开网页，再运行 `python3.12 scripts/check.py --dist` 校验。直接用浏览器打开 `../paperbase-materials/index.html`，无需启动服务器。
 
-打开 http://127.0.0.1:8768/ 。
-
-## 更新文献
-
-编辑 `data/papers.json` 和对应 `reviews/Rxx.md`；编号和文件名保持一致。新增文献填写作者、年份、来源及四项分析，正文中的数值应标明论文版本、页码和实验条件。运行检查后提交到 `main`，网站自动更新。
-
-本机 PDF 按论文标题存于 `local/papers/`，标题、编号、文件路径及 SHA-256 对照保存在 `local/pdf-index.json`。调整本地 PDF 后可运行 `python scripts/check.py --local-pdfs` 检查。`local/archive/` 留存重组前的索引、笔记及内部资料，不参加发布。
-
-## 发布范围
-
-公开的是原创阅读分析、书目信息和网页源码。论文原文通过各条目的官方入口访问；本站不托管源 PDF。内部实验状态、研究计划、机器路径和 Zotero 记录不随公开版发布。
-
-GitHub Pages 使用 `.github/workflows/pages.yml`：检查、构建、检查公开产物、部署。工作流只上传 `dist/`，并在上传前检查文件白名单。公开内容的编辑以本仓库为准；PDF 的本机维护不会自动回传到其他电脑。
+工具使用 Python 3.10 或以上版本和标准库。Mac 是主工作区。仅克隆公开仓库时，运行 `python3 scripts/build.py` 即可生成公开阅读页。

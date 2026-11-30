@@ -1,4 +1,4 @@
-"""Build only public material; local/ is never read or copied."""
+"""Build the public website from the catalog and reviews."""
 from pathlib import Path
 import csv, html, io, json
 from common import ROOT, load_catalog
@@ -39,6 +39,8 @@ def build():
     (output/'about.html').write_text(document('关于文献库',about),encoding='utf-8')
     (output/'.nojekyll').write_text('',encoding='utf-8')
     expected={'index.html','assets/style.css','assets/app.js','data/papers.json','master_table.csv','reading-guide.html','about.html','.nojekyll'}
+    for metadata in output.rglob('.DS_Store'):
+        metadata.unlink()
     actual={p.relative_to(output).as_posix() for p in output.rglob('*') if p.is_file()}
     if actual!=expected: raise ValueError('Unexpected deployment files: '+str(actual-expected))
     print(f'Built {len(entries)} public reviews and {len(expected)} deployment files; no PDF dependency.')
