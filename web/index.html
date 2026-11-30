@@ -3,103 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Kami">
-  <meta name="description" content="中英缅低资源语音翻译文献与原文核对。">
-  <meta name="theme-color" content="#f5f4ed">
-  <title>研究文献库 · PaperBase</title>
+  <meta name="description" content="语音大模型与语音翻译文献库（Speech LLM &amp; Speech Translation PaperBase），含缅甸语实验专题。">
+  <meta name="color-scheme" content="light dark">
+  <title>语音大模型与语音翻译文献库 · PaperBase</title>
+  <script>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('paperbase-theme'); } catch {}
+      document.documentElement.dataset.theme = preference === 'light' || preference === 'dark'
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
 </head>
 <body data-priorities="{{PRIORITIES}}">
-  <header class="shell">
-    <div class="header-bar">
+  <header class="top-bar">
+    <div class="shell header-content">
       <a class="wordmark" href="#catalog">PaperBase</a>
-      <nav class="header-links" aria-label="文献源文件">
-        <a href="reading-guide.html">逐篇分析</a>
-        {{ABOUT_LINK}}
+      <nav class="views" aria-label="文献视图">
+        <a href="#catalog" id="all-tab">全部文献 <span class="count"></span></a>
+        <a href="#burmese" id="burmese-tab">缅甸语专题 <span class="count"></span></a>
+      </nav>
+      <nav class="utilities" aria-label="文献库工具">
+        <a href="reading-guide.html">逐篇总览</a>
         <a href="master_table.csv">CSV</a>
+        {{ABOUT_LINK}}
+        <button type="button" id="theme-toggle" aria-pressed="false">深色</button>
       </nav>
     </div>
-    <div class="intro">
-      <h1>研究文献库</h1>
-      <p>当前专题包括中英缅低资源语音翻译。按论文找原文，按研究问题查方法、实验和局限。</p>
-    </div>
   </header>
-  <main class="shell">
-    <nav class="views" aria-label="文献与研究方向">
-      <a class="view" href="#catalog" id="all-tab">全部文献 <span></span></a>
-      <a class="view" href="#burmese" id="burmese-tab">缅甸语专题 <span></span></a>
-    </nav>
-    <div id="catalog-panel">
-    <p class="scope-note" id="burmese-note" hidden>收录原文中有缅语实验或评测的论文。真实语音、合成语音辅助和纯文本结果按证据类型标注。</p>
-    <section class="index-controls" aria-label="文献筛选">
-      <form class="fields" id="controls">
-        <label class="field">搜索文献
-          <input id="query" type="search" placeholder="论文编号、作者、方法或数据集" autocomplete="off">
-        </label>
-        <label class="field">检索范围
-          <select id="field"><option value="">全部内容</option><option value="method">具体方法</option><option value="result">实验与数据集</option><option value="relevance">局限与研究启发</option></select>
-        </label>
-        <label class="field topic-field">专题
-          <select id="topic"><option value="">All topics</option></select>
-        </label>
-        <label class="field" id="evidence-field" hidden>缅语证据
-          <select id="evidence"><option value="">全部证据</option></select>
-        </label>
-        <label class="field">排序
-          <select id="sort">
-            <option value="priority">优先级</option>
-            <option value="year">年份（最新优先）</option>
-            <option value="id">索引编号</option>
-          </select>
-        </label>
-      </form>
-      <div class="filter-footer">
-        <div class="priorities" id="priority-list" role="group" aria-label="阅读优先级"></div>
-        <div class="status-tools">
-          <p id="status" aria-live="polite"></p>
-          <button id="reset" type="button" hidden>清除筛选</button>
+  <main class="shell catalog">
+    <h1 class="sr-only">语音大模型与语音翻译文献库</h1>
+    <section class="filters" id="filters" aria-label="文献筛选">
+      <p id="burmese-note" class="scope-note" hidden>按原文标注缅甸语证据，涵盖真实语音、合成语音辅助和纯文本实验。</p>
+      <form class="filter-strip" id="controls" role="search">
+        <div class="search">
+          <label class="sr-only" for="query">搜索文献</label>
+          <input id="query" type="search" placeholder="搜索标题、作者、方法或数据集" autocomplete="off" aria-keyshortcuts="/">
+          <kbd aria-hidden="true">/</kbd>
         </div>
-      </div>
-      <details class="rank-guide">
-        <summary>阅读优先级说明</summary>
-        <dl>
-          <dt>核心</dt><dd>直接支撑本项目的问题设定、数据选择或基线设计。</dd>
-          <dt>优先</dt><dd>与本项目密切相关，设计实验前值得读。</dd>
-          <dt>参考</dt><dd>有可借鉴的方法或对照，遇到对应问题时选读。</dd>
-          <dt>背景</dt><dd>帮助理解底座、表征或模型能力。</dd>
-          <dt>按需</dt><dd>启动流式翻译、语音输出、长音频等对应任务时再读。</dd>
-        </dl>
-      </details>
+        <select id="year" aria-label="年份"><option value="">年份</option></select>
+        <select id="priority" aria-label="优先级"><option value="">优先级</option></select>
+        <select id="sort" aria-label="排序">
+          <option value="priority">排序 · 优先级</option>
+          <option value="recent">排序 · 最新年份</option>
+          <option value="number">排序 · 文献编号</option>
+        </select>
+        <button type="button" class="chip" id="code-only" aria-pressed="false">仅看开源代码</button>
+        <div class="filter-status">
+          <output id="status" aria-live="polite"></output>
+          <button type="button" id="clear-filters" hidden>清除</button>
+        </div>
+      </form>
+      <div class="topics" id="topics" role="group" aria-label="专题"></div>
     </section>
-    <div class="index-layout">
+    <div class="workspace">
       <ol class="paper-list" id="results" aria-label="论文清单"></ol>
-      <aside class="reader-host" id="reader-host" aria-label="论文解读" hidden></aside>
+      <section class="reader" id="reader" aria-label="论文解读" hidden>
+        <a class="back" id="back" href="#catalog">← 返回列表</a>
+        <article id="paper-detail"></article>
+      </section>
     </div>
-    <noscript><p>使用浏览器查看目录需要 JavaScript，也可以打开<a href="reading-guide.html">逐篇分析</a>。</p></noscript>
-    </div>
+    <noscript><p>使用浏览器查看目录需要 JavaScript，也可以打开<a href="reading-guide.html">逐篇总览</a>。</p></noscript>
   </main>
-  <template id="paper-template">
-    <li>
-      <button type="button" class="record">
-        <span class="record-number"></span>
-        <span><span class="record-title"></span><span class="record-meta"></span></span>
-      </button>
-    </li>
-  </template>
-  <template id="reading-template">
-    <article class="reader" id="reading-pane" aria-labelledby="reading-title">
-      <h2 class="reading-title" id="reading-title"></h2>
-      <p class="reading-meta"></p>
-      <div class="reference-links"></div>
-      <section class="evidence" hidden><h3></h3><p></p></section>
+  <template id="chapters">
       {{REVIEW_SECTIONS}}
-    </article>
   </template>
-
   <script type="application/json" id="paper-data">
 {{PAPER_DATA}}
-</script>
-<script src="assets/app.js" defer></script>
-<footer class="shell site-footer">文献分析为阅读笔记，实验结论请结合原论文条件理解。 <a href="https://github.com/YancyDan/speech-translation-paperbase" target="_blank" rel="noopener">GitHub</a></footer>
+  </script>
 </body>
 </html>

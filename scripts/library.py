@@ -1,4 +1,4 @@
-"""Build an offline reading desk beside the checkout."""
+"""Build the offline reading desk from the checkout's Mac materials."""
 import argparse
 import os
 from pathlib import Path
@@ -10,27 +10,30 @@ from common import ROOT, load_catalog
 
 def desk(materials):
     materials = materials.resolve()
-    if materials == ROOT or materials.is_relative_to(ROOT):
-        raise ValueError('Mac materials must be outside the repository')
+    output = materials / '.preview'
+
+    def reader_link(path):
+        return quote(Path(os.path.relpath(path, output)).as_posix())
+
     records, entries = load_catalog()
     pdf_count = 0
     for entry in entries:
-        pdf = 'papers/' + entry['id'] + '.pdf'
-        if (materials / pdf).is_file():
-            entry['pdf'] = pdf
+        pdf = materials / 'papers' / (entry['id'] + '.pdf')
+        if pdf.is_file():
+            entry['pdf'] = reader_link(pdf)
             pdf_count += 1
         review = ROOT / 'reviews' / (entry['id'] + '.md')
-        entry['note'] = quote(Path(os.path.relpath(review, materials)).as_posix())
+        entry['note'] = reader_link(review)
 
-    research_link = (materials / 'research/README.md').is_file()
-    files = render_site(records, entries, research_link)
+    research = materials / 'research/README.md'
+    files = render_site(records, entries, reader_link(research) if research.is_file() else None)
     for public_only in ('.nojekyll', 'data/papers.json'):
         del files[public_only]
-    write_site(materials, files)
-    print(f'Mac reading desk: {pdf_count}/{len(entries)} PDFs · {materials / "index.html"}')
+    write_site(output, files)
+    print(f'Mac reading desk: {pdf_count}/{len(entries)} PDFs · {output / "index.html"}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--materials', type=Path, default=ROOT.with_name(ROOT.name + '-materials'))
+    parser.add_argument('--materials', type=Path, default=ROOT)
     desk(parser.parse_args().materials)

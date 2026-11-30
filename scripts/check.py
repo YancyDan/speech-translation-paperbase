@@ -64,7 +64,7 @@ def check(dist=False):
     if (ROOT / '.git').exists():
         tracked = subprocess.check_output(['git', 'ls-files', '--cached', '-z'], cwd=ROOT)
         for name in tracked.decode().split('\0'):
-            if (name.startswith(('local/', 'dist/')) or
+            if (name.startswith(('papers/', 'research/', 'archive/', '.preview/', 'dist/')) or
                     name.lower().endswith(('.pdf', '.pem', '.key', '.zip', '.tar')) or
                     '/.env' in '/' + name):
                 raise ValueError(f'Forbidden tracked file: {name}')

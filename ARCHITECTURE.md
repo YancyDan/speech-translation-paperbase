@@ -9,10 +9,10 @@
 | `data/papers.json` | 论文编号、书目与官方链接的权威数据。保留公开 JSON 字段、CSV 列和阅读页锚点。 |
 | `reviews/Rxx.md` | 阅读优先级、专题、正文和证据。Markdown 标题及链接供独立阅读，校验它们与书目一致。 |
 | `scripts/common.py` | `load_catalog()` 校验书目和笔记，返回源记录和页面投影。 |
-| `web/` | 页面、样式、检索和阅读交互。筛选、排序、选中论文只存在于浏览器会话。 |
+| `web/` | 页面、样式、检索和阅读交互。视图和论文编号通过 URL 片段分享，主题偏好存于浏览器。 |
 | `scripts/build.py` | `render_site()` 生成页面与导出文件，`write_site()` 将生成文件写到指定目录。 |
-| `../paperbase-materials/` | Mac 的 PDF、研究手记和归档。以文件是否存在为准，PDF 文件名用论文编号。 |
-| `scripts/library.py` | 读取书目，发现本机 PDF，生成可直接打开的离线阅读台。 |
+| `papers/`、`research/`、`archive/` | Mac 的 PDF、研究手记和归档。以文件是否存在为准，PDF 文件名用论文编号。 |
+| `scripts/library.py` | 读取书目，发现本机 PDF，生成可直接打开的 `.preview/index.html`。 |
 | `scripts/check.py`、Pages CI | 审核公开源和产物。CI 校验产物文件集合、内容和链接后才上传。 |
 
 依赖方向为 `library / check → build → common → 书目与笔记`，渲染同时读取 `web/`。GitHub Actions 负责发布。运行时是静态网站，状态归浏览器和文件系统。权限集中在 GitHub 仓库与 Pages 工作流。
