@@ -1,35 +1,36 @@
-"""Build the Mac reading desk from the catalog and existing PDFs."""
-import json
+"""Build an offline reading desk beside the checkout."""
+import argparse
+import os
+from pathlib import Path
 from urllib.parse import quote
 
-from build import build
+from build import render_site, write_site
 from common import ROOT, load_catalog
 
-MATERIALS = ROOT.with_name('paperbase-materials')
 
-
-def desk():
-    _, entries = load_catalog()
+def desk(materials):
+    materials = materials.resolve()
+    if materials == ROOT or materials.is_relative_to(ROOT):
+        raise ValueError('Mac materials must be outside the repository')
+    records, entries = load_catalog()
     pdf_count = 0
-    build()
-    repo = '../' + quote(ROOT.name, safe='')
     for entry in entries:
         pdf = 'papers/' + entry['id'] + '.pdf'
-        if (MATERIALS / pdf).is_file():
+        if (materials / pdf).is_file():
             entry['pdf'] = pdf
             pdf_count += 1
-        entry['note'] = repo + '/reviews/' + entry['id'] + '.md'
-    page = (ROOT / 'web/index.html').read_text(encoding='utf-8')
-    for asset in ('assets/style.css', 'assets/app.js', 'reading-guide.html', 'about.html', 'master_table.csv'):
-        page = page.replace('="' + asset + '"', '="' + repo + '/dist/' + asset + '"')
-    if (MATERIALS / 'research/README.md').is_file():
-        page = page.replace('<a href="' + repo + '/dist/about.html">关于文献库</a>',
-                            '<a href="research/README.md">研究手记</a>')
-    payload = json.dumps(entries, ensure_ascii=False).replace('<', r'\u003c')
-    MATERIALS.mkdir(exist_ok=True)
-    (MATERIALS / 'index.html').write_text(page.replace('{{PAPER_DATA}}', payload), encoding='utf-8')
-    print(f'Mac reading desk: {pdf_count}/{len(entries)} PDFs · {MATERIALS / "index.html"}')
+        review = ROOT / 'reviews' / (entry['id'] + '.md')
+        entry['note'] = quote(Path(os.path.relpath(review, materials)).as_posix())
+
+    research_link = (materials / 'research/README.md').is_file()
+    files = render_site(records, entries, research_link)
+    for public_only in ('.nojekyll', 'data/papers.json'):
+        del files[public_only]
+    write_site(materials, files)
+    print(f'Mac reading desk: {pdf_count}/{len(entries)} PDFs · {materials / "index.html"}')
 
 
 if __name__ == '__main__':
-    desk()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--materials', type=Path, default=ROOT.with_name(ROOT.name + '-materials'))
+    desk(parser.parse_args().materials)

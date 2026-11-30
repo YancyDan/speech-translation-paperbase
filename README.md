@@ -19,6 +19,8 @@
 
 1. 按标题或官方链接查重。在书目追加下一个编号，复制一份已有笔记到 `reviews/`，填写同一编号、题名和各栏内容。数值标明页码、数据集、语向和指标。
 2. 有全文时直接放进 `../paperbase-materials/papers/`，文件名用论文编号，例如 `R69.pdf`。
-3. 更新书目、笔记或 PDF 后运行 `python3.12 scripts/library.py` 刷新 Mac 阅读台和公开网页，再运行 `python3.12 scripts/check.py --dist` 校验。直接用浏览器打开 `../paperbase-materials/index.html`，无需启动服务器。
+3. 更新书目、笔记或 PDF 后运行 `python3.12 scripts/library.py` 刷新 Mac 阅读台。直接用浏览器打开 `../paperbase-materials/index.html`，无需启动服务器。
+
+改动发布工具时运行 `python3 scripts/build.py` 和 `python3 scripts/check.py --dist`。隔离 worktree 可用 `library.py --materials 路径` 在单独目录验证阅读台。
 
 工具使用 Python 3.10 或以上版本和标准库。Mac 是主工作区。仅克隆公开仓库时，运行 `python3 scripts/build.py` 即可生成公开阅读页。

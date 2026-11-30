@@ -4,7 +4,13 @@ from urllib.parse import urlsplit
 import json, re, unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = {'阅读优先级': 'priority', '专题': 'group', '研究问题与动机': 'motivation', '具体方法': 'method', '实验设计与主要结论': 'result', '局限与项目启发': 'relevance'}
+REVIEW_SECTIONS = {
+    '研究问题与动机': 'motivation',
+    '具体方法': 'method',
+    '实验设计与主要结论': 'result',
+    '局限与项目启发': 'relevance',
+}
+FIELDS = {'阅读优先级': 'priority', '专题': 'group', **REVIEW_SECTIONS}
 PUBLIC_FIELDS = {'id','title','authors','year','venue','source_url','project_url','category','arxiv_id','review'}
 PRIVATE_PATH = re.compile(r'(?:file://|/Users/[^/\s]+|(?<![A-Za-z0-9])[A-Za-z]:[\\/]|100\.(?:75|116)\.)')
 
@@ -41,8 +47,6 @@ def load_catalog():
         for label, key in [('缅语证据类型','burmeseKind'),('缅语证据','burmeseEvidence')]:
             match = re.search(r'^\*\*'+label+r'\*\*\s+(.+)$',text,re.M)
             evidence[key] = match[1].strip() if match else ''
-        entries.append({'id':number,'title':title,'year':item['year'],'venue':item['venue'],**fields,**evidence,'source':public_url(item['source_url']),'project':public_url(item['project_url'])})
-    for record, entry in zip(records, entries):
-        entry['authors'] = record['authors']
+        entries.append({'id':number,'title':title,'year':item['year'],'venue':item['venue'],**fields,**evidence,'source':public_url(item['source_url']),'project':public_url(item['project_url']),'authors':item['authors']})
     if {p.stem for p in (ROOT/'reviews').glob('R*.md')} != ids: raise ValueError('Reviews and catalog IDs differ')
     return records, entries
